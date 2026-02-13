@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Library</title>
+  <link href="" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .login-btn {
+      background-color: #3498db;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .search-bar {
+      margin: 20px auto;
+      text-align: center;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .section {
+      padding: 40px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: ##e67e22;
+    }
+    .book-list {
+      display: flex;
+      gap: 20px;
+    }
+    .book {
+      background-color: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      flex: 1;
+    }
+    .book img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .book h3 {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    .book button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .borrow-btn {
+      background-color: #27ae60;
+      color: white;
+    }
+    .details-btn {
+      background-color: #e67e22;
+      color: white;
+    }
+    .categories {
+      display: flex;
+      gap: 15px;
+    }
+    .categories button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      background-color: #3498db;
+      color: white;
+    }
+    .site-footer {
+  background-color: #f8f9fa;
+  color: #333;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 40px 20px;
+}
+
+.site-footer a {
+  color: #333;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #007bff;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 8px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.social-links li {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.social-links a i {
+  margin-right: 5px;
+}
+
+/* Footer bottom area */
+.footer-bottom {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.9em;
+}
+
+.legal-links a {
+  margin-right: 20px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+  }
+  .footer-col {
+    margin: 20px 0;
+  }
+  .footer-bottom {
+    text-align: center;
+    flex-direction: column;
+  }
+  .legal-links {
+    margin-bottom: 10px;
+  }
+}
+
+
+
+
+
+
+    .banner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+}
+
+.banner-text h2 {
+  font-size: 36px;
+  margin: 0;
+}
+
+
+
+
+.banner-text p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+
+
+
+
+
+
+/* General button styling */
+button {
+  transition: background 0.3s ease;
+}
+
+/* Search button */
+.search-bar button {
+  background: #3498db;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  padding: 12px;
+}
+.search-bar button:hover {
+  background: #7172da !important;
+}
+
+/* Borrow button */
+.borrow-btn {
+  background-color: #27ae60;
+  color: white;
+}
+.borrow-btn:hover {
+  background-color: #cf2a36 !important;
+}
+
+/* Details button */
+.details-btn {
+  background-color: #e67e22;
+  color: white;
+}
+.details-btn:hover {
+  background-color: #cf2a36 !important;
+}
+
+/* Category buttons */
+.categories button {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.categories button:hover {
+  background-color: #cf2a36;
+}
+
+/* Login button */
+.login-btn {
+  background-color: #3498db;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.login-btn:hover {
+  background-color: #cf2a36;
+}
+
+.library-content-widget {
+  padding: 40px 20px;
+  background-color: #f4f6f8;
+  text-align: center;
+}
+
+.library-content-widget h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.content-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.content-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  width: 250px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.content-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.content-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.content-card h3 {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #333;
+}
+
+.content-card p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.content-card button.details-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.content-card button.details-btn:hover {
+  background-color: #cf2a36;
+}
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="https://library.indianatech.edu/" style="color:white; text-decoration:none;">LIBRARY</a></h1>
+    <nav>
+      <a href="file:///C:/Users/om/OneDrive/Pictures/index.html">Home</a>
+      <a href="https://www.cim.edu/aboutcim/library/catalogs">Catalog</a>
+      <a href="https://cpl.org/">My Account</a>
+      <a href="https://cpl.org/our-history/">About</a>
+      <a href="https://cpl.org/contact/">Contact</a>
+      <button class="login-btn" onclick="window.location.href='https://search.cpl.org/MyAccount/Home'">Login</button>
+    </nav>
+  </header>
+    <!-- Search Bar Section -->
+<div class="search-bar" style="position: relative; width: 400px;">
+  <form action="https://www.google.com/search" method="get" target="_blank" onsubmit="return validateSearch()">
+    <input 
+      type="text" 
+      id="searchInput" 
+      name="q" 
+      placeholder="🔍 Search books, authors, ISBN" 
+      autocomplete="off" 
+      required
+      style="width:100%; padding:12px; border-radius:8px; border:1px solid #ccc;"
+      oninput="showSuggestions(this.value)"
+    >
+    <input type="hidden" name="tbm" value="bks"> <!-- search only books -->
+    <button type="submit" style="padding:12px; background:#3498db;   border:none; color:white; border-radius:8px; cursor:pointer; margin-top:10px;">
+      Search
+    </button>
+  </form>
+  <!-- Suggestion dropdown -->
+  <ul id="suggestionsList" 
+      style="list-style:none; margin:0; padding:0; border:1px solid #ccc; border-radius:8px; max-height:150px; overflow-y:auto; position:absolute; top:50px; left:0; right:0; background:white; display:none;">
+  </ul>
+</div>
+
+<script>
+  const suggestions = [
+    "Harry Potter", "Game of Thrones", "Lord of the Rings", 
+    "Pride and Prejudice", "The Great Gatsby", "To Kill a Mockingbird", 
+    "ISBN 978-3-16-148410-0", "Stephen King", "J.K. Rowling", "Agatha Christie"
+  ];
+
+  function showSuggestions(value) {
+    const list = document.getElementById("suggestionsList");
+    list.innerHTML = "";
+    if (value.trim() === "") {
+      list.style.display = "none";
+      return;
+    }
+
+    const filtered = suggestions.filter(item => 
+      item.toLowerCase().includes(value.toLowerCase())
+    );
+
+    if (filtered.length === 0) {
+      list.style.display = "none";
+      return;
+    }
+
+    filtered.forEach(suggestion => {
+      const li = document.createElement("li");
+      li.textContent = suggestion;
+      li.style.padding = "8px";
+      li.style.cursor = "pointer";
+      li.onmouseover = () => li.style.background = "#f0f0f0";
+      li.onmouseout = () => li.style.background = "white";
+      li.onclick = () => {
+        document.getElementById("searchInput").value = suggestion;
+        list.style.display = "none";
+      };
+      list.appendChild(li);
+    });
+
+    list.style.display = "block";
+  }
+
+  function validateSearch() {
+    return document.getElementById("searchInput").value.trim() !== "";
+  }
+</script>
+
+
+
+  <!--<div class="search-bar">
+    <input type="text" placeholder="🔍 Search books, authors, ISBN">
+  </div>
+  <!-- Banner Section -->
+<div class="banner">
+  <img src="https://www.loc.gov/static/home/images/featured/programs/poet-arthur-sze_1200x560.jpg" alt="Library Banner">
+  <div class="banner-text">
+    <h2>Welcome to the Online Library</h2>
+    <p>Discover, Borrow, and Learn Anytime</p>
+    <h3>This Website Designed by  <br>&reg; Sowmya jalla</h3>
+  </div>
+</div>
+  <div class="section">
+    <h2>Featured Books</h2>
+    <div class="book-list">
+      <div class="book" style="width:200px; text-align:center; border:1px solid #ddd; border-radius:8px; padding:10px;">
+  <img src="https://media.istockphoto.com/id/516449022/photo/lady-with-kayak.jpg?s=612x612&w=0&k=20&c=Yp-rzpmY_hbhpbTE38z6toouRKW-lAEN-ZvuWvH8kKE=" 
+       alt="Book Cover" style="width:100%; border-radius:8px;">
+  <h3 style="font-size:18px; margin:10px 0;">The Great Adventure</h3>
+
+  <!-- Borrow button as a link -->
+  <a href="https://books.google.com/books/about/The_Great_Adventure.html?id=M9M9AAAAYAAJ" 
+     target="_blank" style="text-decoration:none;">
+    <button class="borrow-btn" style="padding:8px 12px; background:#3498db; border:none; color:white; border-radius:6px; cursor:pointer;">
+      Borrow
+    </button>
+  </a>
+
+  <!-- Details button as a link -->
+  <a href="https://openlibrary.org/" target="_blank" style="text-decoration:none; margin-left:5px;">
+    <button class="details-btn" style="padding:8px 12px; background:#2ecc71; border:none; color:white; border-radius:6px; cursor:pointer;">
+      Details
+    </button>
+  </a>
+</div>
+
+      <div class="book">
+        <img src="https://media.istockphoto.com/id/639407632/photo/excited-school-girls-during-chemistry-experiment.jpg?s=612x612&w=0&k=20&c=-W-vGm-bJ9XnxiCyFIxmLz3Asi0NJEiUjJoPShtBGLo=" alt="Book Cover">
+        <h3>Learning Science</h3>
+        <button class="borrow-btn">Borrow</button>
+        <a href="https://www.learningscientists.org/" target="_blank"><button class="details-btn">Details</button></a>
+      </div>
+      <div class="book">
+        <img src="https://study.com/cimages/videopreview/3pw0jngy3u.jpg" alt="Book Cover">
+        <h3>History of Art</h3>
+        <button class="borrow-btn">Borrow</button>
+        <a href="https://www.indianatech.edu/about/history/" target="_blank"><button class="details-btn">Details</button></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Categories</h2>
+    <div class="categories">
+      <a href="https://www.fantasticfiction.com/"><button>Fiction</button></a>
+      <a href="https://nonfictionauthorsassociation.com/"><button>Non-Fiction</button></a>
+      <a href="https://academicanalytics.com/"><button>Academic</button></a>
+      <a href="https://www.loc.gov/nls/new-materials/magazines/"><button>Magazines</button></a>
+    </div>
+  </div>
+
+<div class="newsletter-widget" style="background:#3498db; padding:20px; border-radius:8px; color:white; text-align:center; margin:20px 0;">
+  <h3>Subscribe to our Newsletter</h3>
+  <p>Get updates on new books and events!</p>
+  <form action="#" method="post">
+    <input type="email" name="email" placeholder="Enter your email" required style="padding:10px; border-radius:5px; border:none; width:70%;">
+    <button type="submit" style="padding:10px 16px; border:none; border-radius:5px; background:#cf2a36; color:white; cursor:pointer;">Subscribe</button>
+  </form>
+</div>
+
+
+
+<div class="library-content-widget">
+  <h2>Library Highlights</h2>
+  <div class="content-cards">
+    <!-- Card 1 -->
+    <div class="content-card">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="Featured Book">
+      <h3>Featured Book: Harry Potter</h3>
+      <p>Discover the magic of Hogwarts with J.K. Rowling's timeless fantasy classic.</p>
+      <a href="https://books.google.com/" target="_blank"><button class="details-btn">Read More</button></a>
+    </div>
+    <!-- Card 2 -->
+    <div class="content-card">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="New Arrival">
+      <h3>New Arrival: Modern Science</h3>
+      <p>Explore the latest scientific breakthroughs with this comprehensive guide.</p>
+      <a href="https://books.google.com/" target="_blank"><button class="details-btn">Read More</button></a>
+    </div>
+    <!-- Card 3 -->
+    <div class="content-card">
+      <img src="data:image/jpeg;base64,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" alt="Recommended">
+      <h3>Recommended: History of Art</h3>
+      <p>Learn about art movements and masterpieces from classical to modern art.</p>
+      <a href="https://books.google.com/" target="_blank"><button class="details-btn">Read More</button></a>
+    </div>
+  </div>
+</div>
+
+
+
+
+  
+   <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>Library Services</h4>
+      <ul>
+        <li><a href="https://books.google.com/" target="_blank">Online Catalog</a></li>
+        <li><a href="https://play.google.com/store/books" target="_blank">eBooks & Audiobooks</a></li>
+        <li><a href="https://scholar.google.com/" target="_blank">Digital Journals</a></li>
+        <li><a href="https://books.google.com/newspapers" target="_blank">News Archive</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Membership</h4>
+      <ul>
+        <li><a href="https://accounts.google.com/signup" target="_blank">Join the Library</a></li>
+        <li><a href="https://myaccount.google.com/" target="_blank">My Account</a></li>
+        <li><a href="https://support.google.com/googleplay/answer/1061913" target="_blank">Fines & Renewals</a></li>
+        <li><a href="https://books.google.com/advanced_book_search" target="_blank">Suggest a Book</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programs & Events</h4>
+      <ul>
+        <li><a href="https://about.google/stories/" target="_blank">Upcoming Events</a></li>
+        <li><a href="https://grow.google/" target="_blank">Workshops</a></li>
+        <li><a href="https://read.google.com/" target="_blank">Reading Clubs</a></li>
+        <li><a href="https://kids.google.com/" target="_blank">Children’s Programs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help & Support</h4>
+      <ul>
+        <li><a href="https://support.google.com/books/" target="_blank">FAQs</a></li>
+        <li><a href="https://support.google.com/" target="_blank">Contact Us</a></li>
+        <li><a href="https://scholar.google.com/intl/en/scholar/help.html" target="_blank">Library Guides</a></li>
+        <li><a href="https://support.google.com/websearch/answer/2364942" target="_blank">Ask a Librarian</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul class="social-links">
+        <li><a href="https://www.facebook.com/google" target="_blank">Facebook</a></li>
+        <li><a href="https://twitter.com/google" target="_blank">Twitter</a></li>
+        <li><a href="https://www.instagram.com/google/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.youtube.com/user/Google" target="_blank">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="legal-links">
+      <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+      <a href="https://policies.google.com/terms" target="_blank">Terms of Use</a>
+      <a href="https://policies.google.com/technologies/cookies" target="_blank">Cookie Policy</a>
+    </div>
+    <div class="copyright">
+      &copy; 2025 Google Library, All rights reserved By Sowmya Jalla.
+    </div>
+  </div>
+</footer> 
+
+
+
+</body>
+</html>
